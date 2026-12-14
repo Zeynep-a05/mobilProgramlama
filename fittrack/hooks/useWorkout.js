@@ -14,6 +14,18 @@ import {
   yerelTarih,
 } from '../utils/calculations';
 
+// Bir izin veya kontrol isteği belirtilen sürede cevap vermezse
+// varsayılan değerle devam edilir. Böylece Expo Go'da yanıt vermeyen
+// bir sensör izni aktivitenin başlamasını engellemez.
+function zamanAsimi(promise, ms, varsayilan) {
+  return Promise.race([
+    promise,
+    new Promise(resolve =>
+      setTimeout(() => resolve(varsayilan), ms)
+    ),
+  ]);
+}
+
 export function useWorkout() {
   const [status, setStatus] = useState('ready');
   const [seconds, setSeconds] = useState(0);
@@ -132,12 +144,19 @@ export function useWorkout() {
 
     // Ön planda konum izni
     try {
-      const permission =
-        await Location.requestForegroundPermissionsAsync();
+      const permission = await zamanAsimi(
+        Location.requestForegroundPermissionsAsync(),
+        30000,
+        { granted: false }
+      );
 
       locationAllowed =
         permission.granted &&
-        await Location.hasServicesEnabledAsync();
+        await zamanAsimi(
+          Location.hasServicesEnabledAsync(),
+          3000,
+          false
+        );
 
     } catch (error) {
       locationAllowed = false;
@@ -148,12 +167,18 @@ export function useWorkout() {
     // Bisiklette adım sayılmaz.
     if (type !== 'Bisiklet') {
       try {
-        const available =
-          await Pedometer.isAvailableAsync();
+        const available = await zamanAsimi(
+          Pedometer.isAvailableAsync(),
+          3000,
+          false
+        );
 
         if (available) {
-          const permission =
-            await Pedometer.requestPermissionsAsync();
+          const permission = await zamanAsimi(
+            Pedometer.requestPermissionsAsync(),
+            5000,
+            { granted: false }
+          );
 
           stepAllowed = permission.granted;
         }
@@ -304,11 +329,17 @@ export function useWorkout() {
   }
 
   // Arka plana geçince aktivite duraklatılır.
+  // Android'de izin penceresi açıldığında uygulama kısa süreliğine
+  // 'background' durumuna geçer; aktivite henüz başlarken (izinler
+  // sorulurken) gelen bu sinyal başlatmayı iptal etmemelidir.
   useEffect(() => {
     const listener = AppState.addEventListener(
       'change',
       state => {
-        if (state === 'background') {
+        if (
+          state === 'background' &&
+          tracking.current.active
+        ) {
           pause();
         }
       }
