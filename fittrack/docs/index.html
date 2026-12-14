@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitTrack – Fiziksel Aktivite Takip Uygulaması</title>
+  <meta name="description" content="React Native ve Firebase ile geliştirilmiş fiziksel aktivite takip uygulaması.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Marck+Script&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #505C83;
+      --secondary: #41639B;
+      --accent: #A84D69;
+      --lavender: #EBEDF5;
+      --blue: #E8EFF9;
+      --rose: #F9E9EE;
+      --peach: #FFF0E9;
+      --bg: #F9F7F8;
+      --surface: #FFFFFF;
+      --text: #292D3D;
+      --muted: #565D70;
+      --border: #DCE0EC;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Andika', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--secondary); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--lavender);
+      padding: 56px 0 48px;
+      text-align: center;
+    }
+    .logo {
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(56px, 10vw, 84px);
+      color: var(--primary);
+      margin: 0;
+      line-height: 1.1;
+    }
+    .tagline { font-size: 19px; margin: 8px 0 4px; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--secondary);
+      color: #fff;
+    }
+    .btn.alt { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(249, 247, 248, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav ul {
+      list-style: none; margin: 0 auto; padding: 10px 20px;
+      display: flex; gap: 18px; overflow-x: auto; max-width: 1080px;
+    }
+    nav a { text-decoration: none; color: var(--muted); white-space: nowrap; font-size: 15px; }
+    nav a:hover { color: var(--secondary); }
+
+    section { padding: 48px 0 8px; scroll-margin-top: 56px; }
+    h2 {
+      font-family: 'Marck Script', cursive;
+      font-weight: 400;
+      font-size: 40px;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+    h3 { margin: 0 0 6px; font-size: 18px; }
+    .lead { color: var(--muted); margin: 0 0 24px; max-width: 680px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card { background: var(--surface); border-radius: 20px; padding: 18px; box-shadow: 0 3px 8px rgba(41, 45, 61, 0.06); }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .c1 { background: var(--lavender); } .c2 { background: var(--blue); }
+    .c3 { background: var(--rose); } .c4 { background: var(--peach); }
+    .icon { font-size: 26px; display: block; margin-bottom: 6px; }
+
+    .gallery { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 16px; scroll-snap-type: x mandatory; }
+    figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; text-align: center; }
+    figure img {
+      height: 440px; width: auto; display: block;
+      border-radius: 22px;
+      border: 6px solid #2A2D38;
+      background: #2A2D38;
+    }
+    figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+    .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start; }
+    .feature { background: var(--surface); border-radius: 20px; padding: 22px; margin-bottom: 18px; box-shadow: 0 3px 8px rgba(41, 45, 61, 0.06); }
+    .feature ul { margin: 8px 0 0; padding-left: 20px; }
+    .feature li { margin-bottom: 4px; }
+    .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--rose); color: var(--accent); margin-bottom: 8px; }
+
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 16px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 15px; }
+    th { background: var(--lavender); }
+    tr:last-child td { border-bottom: none; }
+
+    pre {
+      background: #1C1F28; color: #ECEEF5;
+      padding: 16px 18px; border-radius: 14px; overflow-x: auto;
+      font-size: 14px; line-height: 1.5;
+    }
+    code { font-family: ui-monospace, Consolas, monospace; }
+
+    footer { padding: 40px 0 48px; text-align: center; color: var(--muted); font-size: 14px; }
+    footer .logo { font-size: 34px; }
+    @media (max-width: 600px) { figure img { height: 380px; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1 class="logo">FitTrack</h1>
+    <p class="tagline">Her adım, yeni bir başlangıç.</p>
+    <p class="sub">React Native, Expo ve Firebase ile geliştirilmiş fiziksel aktivite takip uygulaması</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/Zeynep-a05/fittrack">Kaynak kodu (GitHub)</a>
+      <a class="btn alt" href="#ekranlar">Ekranlara göz at</a>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sayfa bölümleri">
+  <ul>
+    <li><a href="#ozellikler">Özellikler</a></li>
+    <li><a href="#ekranlar">Ekranlar</a></li>
+    <li><a href="#ek-ozellikler">Ek özellikler</a></li>
+    <li><a href="#teknolojiler">Teknolojiler</a></li>
+    <li><a href="#kurulum">Kurulum</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <section id="ozellikler">
+    <h2>Özellikler</h2>
+    <p class="lead">Kullanıcılar yürüyüş, koşu ve bisiklet aktivitelerini kaydeder. Uygulama rotayı ve mesafeyi ölçer, günlük hedefi takip eder ve başarıları rozetlerle ödüllendirir.</p>
+    <div class="cards">
+      <div class="card c1"><span class="icon" aria-hidden="true">🔐</span><h3>Hesap ve oturum</h3><p>Firebase Authentication ile kayıt, giriş, şifre sıfırlama ve kalıcı oturum.</p></div>
+      <div class="card c2"><span class="icon" aria-hidden="true">📍</span><h3>GPS ile rota</h3><p>Canlı konum takibi, Haversine formülüyle mesafe ve harita üzerinde rota çizimi.</p></div>
+      <div class="card c3"><span class="icon" aria-hidden="true">👣</span><h3>Adım ve hedef</h3><p>Pedometer ile adım sayımı ve günlük adım hedefini gösteren ilerleme halkası.</p></div>
+      <div class="card c4"><span class="icon" aria-hidden="true">📊</span><h3>Geçmiş ve istatistik</h3><p>Aktiviteleri filtreleme, düzenleme, silme; günlük, haftalık ve aylık grafikler.</p></div>
+      <div class="card c2"><span class="icon" aria-hidden="true">🏆</span><h3>Rozetler</h3><p>Firestore Transaction ile tekil olarak verilen altı otomatik başarı rozeti.</p></div>
+      <div class="card c3"><span class="icon" aria-hidden="true">🔔</span><h3>Bildirimler</h3><p>Günlük hatırlatma, hedefe ulaşma ve yeni rozet için yerel bildirimler.</p></div>
+      <div class="card c4"><span class="icon" aria-hidden="true">📱</span><h3>Sensörler</h3><p>Accelerometer ve Gyroscope verilerinin canlı grafikleri.</p></div>
+      <div class="card c1"><span class="icon" aria-hidden="true">🔒</span><h3>Güvenli veri</h3><p>Firestore kurallarıyla her kullanıcı yalnızca kendi verisine erişebilir.</p></div>
+    </div>
+  </section>
+
+  <section id="ekranlar">
+    <h2>Ekranlar</h2>
+    <p class="lead">Expo Go ile Android cihazda çalışan uygulamadan alınmış ekran görüntüleri.</p>
+    <div class="gallery">
+      <figure><img src="img/giris.png" alt="Giriş ekranı: FitTrack başlığı, e-posta ve şifre alanları" loading="lazy"><figcaption>Giriş</figcaption></figure>
+      <figure><img src="img/dashboard-1.png" alt="Ana sayfa: günlük adım hedefi halkası, mesafe ve kalori kartları" loading="lazy"><figcaption>Ana sayfa</figcaption></figure>
+      <figure><img src="img/dashboard-2.png" alt="Ana sayfanın alt kısmı: rozet özeti ve ekran bağlantıları" loading="lazy"><figcaption>Ana sayfa – kısayollar</figcaption></figure>
+      <figure><img src="img/aktivite.png" alt="Aktivite ekranı: tür seçimi, kronometre ve ölçüm kartları" loading="lazy"><figcaption>Aktivite takibi</figcaption></figure>
+      <figure><img src="img/rozetler.png" alt="Rozetler ekranı: kazanılan rozet sayısı ve kilitli rozetler" loading="lazy"><figcaption>Rozetler</figcaption></figure>
+      <figure><img src="img/profil-1.png" alt="Profil ekranı: kullanıcı adı ve günlük hedef ayarı" loading="lazy"><figcaption>Profil</figcaption></figure>
+      <figure><img src="img/profil-2.png" alt="Profil ekranının alt kısmı: hatırlatıcılar ve görünüm ayarları" loading="lazy"><figcaption>Bildirim ve görünüm ayarları</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="ek-ozellikler">
+    <h2>Ek özellikler</h2>
+    <p class="lead">Laboratuvar föyündeki temel uygulamanın üzerine geliştirilen iki özellik.</p>
+
+    <div class="feature">
+      <span class="tag">Ek özellik 1</span>
+      <h3>Karanlık mod</h3>
+      <ul>
+        <li>Profil ekranındaki <strong>Görünüm → Karanlık mod</strong> anahtarıyla anında geçiş yapılır.</li>
+        <li>Tercih AsyncStorage'da saklanır; uygulama yeniden açıldığında korunur.</li>
+        <li>Koyu palet kontrast oranları hesaplanarak seçildi: metinlerde en az 4,5:1, ikonlarda en az 3:1.</li>
+        <li>Durum çubuğu, alt menü, harita ve klavye de temaya uyar.</li>
+      </ul>
+      <div class="gallery" style="margin-top:16px">
+        <figure><img src="img/karanlik-dashboard.png" alt="Karanlık modda ana sayfa: 3.000 adım, hedefin yüzde 38'i" loading="lazy"><figcaption>Ana sayfa</figcaption></figure>
+        <figure><img src="img/karanlik-rozetler.png" alt="Karanlık modda rozetler: İlk Adım rozeti kazanılmış" loading="lazy"><figcaption>Rozetler</figcaption></figure>
+        <figure><img src="img/karanlik-profil.png" alt="Karanlık modda profil: karanlık mod anahtarı açık" loading="lazy"><figcaption>Profil</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="feature">
+      <span class="tag">Ek özellik 2</span>
+      <h3>Kişisel rekorlar</h3>
+      <p>Ana sayfadaki <strong>Kişisel Rekorlar</strong> butonuyla açılan ekran, kaydedilen aktivitelerden şu rekorları hesaplar ve yeni kayıt geldiğinde otomatik günceller:</p>
+      <ul>
+        <li>En uzun süreli aktivite</li>
+        <li>En uzun mesafe</li>
+        <li>En yüksek günlük adım sayısı</li>
+        <li>En uzun art arda aktivite serisi</li>
+      </ul>
+      <div class="gallery" style="margin-top:16px" id="rekor-galeri">
+        <figure><img src="img/rekorlar.png" alt="Kişisel rekorlar ekranı" loading="lazy" onerror="this.closest('#rekor-galeri').remove()"><figcaption>Kişisel rekorlar</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="teknolojiler">
+    <h2>Teknolojiler</h2>
+    <table>
+      <thead><tr><th>Teknoloji</th><th>Kullanım amacı</th></tr></thead>
+      <tbody>
+        <tr><td>React Native + Expo</td><td>Mobil uygulama</td></tr>
+        <tr><td>Expo Router</td><td>Sayfa geçişleri ve sekmeli navigasyon</td></tr>
+        <tr><td>Firebase Authentication</td><td>Kullanıcı hesapları</td></tr>
+        <tr><td>Cloud Firestore</td><td>Profil, aktivite ve rozet verileri</td></tr>
+        <tr><td>AsyncStorage</td><td>Oturum ve tema tercihi</td></tr>
+        <tr><td>expo-location, react-native-maps</td><td>GPS ve rota</td></tr>
+        <tr><td>expo-sensors</td><td>Pedometer, Accelerometer, Gyroscope</td></tr>
+        <tr><td>expo-notifications</td><td>Yerel bildirimler</td></tr>
+        <tr><td>react-native-svg</td><td>Grafikler ve hedef halkası</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="kurulum">
+    <h2>Kurulum</h2>
+    <pre><code>git clone https://github.com/Zeynep-a05/fittrack.git
+cd fittrack
+npm install --legacy-peer-deps
+npx expo start --go --clear</code></pre>
+    <p class="lead">Firebase yapılandırması ve güvenlik kuralları için reponun <a href="https://github.com/Zeynep-a05/fittrack#readme">README</a> dosyasına bakın.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="logo" style="font-family:'Marck Script',cursive;color:var(--primary)">FitTrack</div>
+  <p>Mobil Programlama dersi laboratuvar projesi · Zeynep Aydın · 2026</p>
+</footer>
+
+</body>
+</html>
