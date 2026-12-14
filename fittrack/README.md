@@ -2,6 +2,12 @@
 
 Mobil Programlama dersi laboratuvar projesi. Kullanıcılar yürüyüş, koşu ve bisiklet aktivitelerini kaydedebilir. Uygulama GPS ile rota ve mesafeyi ölçer, sensör verilerini gösterir, günlük adım hedefini takip eder, otomatik rozet verir ve yerel bildirimlerle hatırlatma yapar.
 
+## Teslim belgeleri
+
+- 🌐 **Tanıtım sayfası (GitHub Pages):** https://zeynep-a05.github.io/fittrack/
+- 🤖 **Yapay zekâ kullanım raporu:** [YAPAY_ZEKA_RAPORU.md](YAPAY_ZEKA_RAPORU.md)
+- ✅ **Test kontrol listesi (T01–T28):** [TEST_LISTESI.md](TEST_LISTESI.md)
+
 ## Kullanılan teknolojiler
 
 | Teknoloji | Kullanım amacı |
