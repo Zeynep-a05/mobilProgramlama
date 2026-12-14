@@ -41,8 +41,10 @@ fittrack/
 │   ├── _layout.js            # Fontlar + AuthProvider + kök Stack
 │   ├── index.js              # Oturuma göre yönlendirme
 │   ├── (auth)/               # giris.js, kayit.js
-│   └── (main)/               # dashboard, aktivite, gecmis, istatistik,
-│                             # sensorler, rozetler, profil
+│   ├── (main)/               # Sekmeler: dashboard, aktivite, gecmis,
+│   │                         # rozetler, profil
+│   └── (detay)/              # Üstte açılan sayfalar: istatistik,
+│                             # sensorler, rekorlar
 ├── components/               # UI.js, HedefGostergesi.js, RotaHaritasi.js
 ├── config/firebase.js        # Firebase bağlantısı
 ├── constants/                # theme.js, badges.js
@@ -139,7 +141,7 @@ Profil ekranındaki **Görünüm → Karanlık mod** anahtarıyla açık ve koyu
 
 ### 2. Kişisel rekorlar
 
-Dashboard'daki **Kişisel Rekorlar** butonu `app/(main)/rekorlar.js` ekranını açar. Bu ekran Firestore'daki aktivitelerden şu rekorları hesaplar:
+Dashboard'daki **Kişisel Rekorlar** butonu `app/(detay)/rekorlar.js` ekranını açar. Bu ekran Firestore'daki aktivitelerden şu rekorları hesaplar:
 
 - En uzun süreli aktivite (süre, tür ve tarih)
 - En uzun mesafe (km, tür ve tarih)

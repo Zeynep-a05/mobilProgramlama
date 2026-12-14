@@ -86,30 +86,6 @@ export default function MainLayout() {
         name="profil"
         options={{ title: 'Profil' }}
       />
-
-      <Tabs.Screen
-        name="sensorler"
-        options={{
-          title: 'Sensörler',
-          href: null,
-        }}
-      />
-
-      <Tabs.Screen
-        name="rekorlar"
-        options={{
-          title: 'Kişisel Rekorlar',
-          href: null,
-        }}
-      />
-
-      <Tabs.Screen
-        name="istatistik"
-        options={{
-          title: 'İstatistikler',
-          href: null,
-        }}
-      />
     </Tabs>
   );
 }

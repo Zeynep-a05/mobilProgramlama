@@ -270,7 +270,7 @@ export default function Dashboard() {
         renk={COLORS.blue}
         metinRengi={COLORS.text}
         onPress={() =>
-          router.navigate('/istatistik')
+          router.push('/istatistik')
         }
       />
 
@@ -279,7 +279,7 @@ export default function Dashboard() {
         renk={COLORS.peach}
         metinRengi={COLORS.text}
         onPress={() =>
-          router.navigate('/rekorlar')
+          router.push('/rekorlar')
         }
       />
 
@@ -288,7 +288,7 @@ export default function Dashboard() {
         renk={COLORS.rose}
         metinRengi={COLORS.text}
         onPress={() =>
-          router.navigate('/sensorler')
+          router.push('/sensorler')
         }
       />
 

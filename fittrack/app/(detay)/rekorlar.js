@@ -220,10 +220,10 @@ export default function Rekorlar() {
       )}
 
       <Buton
-        baslik="Ana Sayfaya Dön"
+        baslik="Geri Dön"
         renk={COLORS.lavender}
         metinRengi={COLORS.text}
-        onPress={() => router.navigate('/dashboard')}
+        onPress={() => router.back()}
       />
     </Sayfa>
   );
