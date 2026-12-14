@@ -191,7 +191,12 @@ export default function Profil() {
       }
 
     } catch (error) {
-      Alert.alert('Bildirim oluşturulamadı.');
+      console.log('Test bildirimi hatası:', error);
+
+      Alert.alert(
+        'Bildirim oluşturulamadı.',
+        error?.message || String(error)
+      );
     }
   }
 

@@ -47,6 +47,7 @@ Yapay zekâya proje klasörü ve föy verilerek kod föyle karşılaştırıldı
 | Font paketleri eksik | Föydeki komutta paket adı PDF'ten kopyalanırken bozulmuştu (`expo-googlefonts`). | `npx expo install @expo-google-fonts/marck-script @expo-google-fonts/andika` |
 | Gizli sekmeler açılmıyordu (İstatistik, Sensörler, Kişisel Rekorlar) | Butona basınca kısa bir yükleme sonrası Ana Sayfa'ya geri dönülüyordu. Terminal logları hedef ekranın hiç açılmadığını, her seferinde Ana Sayfa'nın yeniden kurulduğunu gösterdi; Expo Router SDK 58'de sekme çubuğunda gizlenen (`href: null`) ekranlara gidiş bu projede çalışmadı. | Bu üç ekran sekmelerden çıkarılıp `app/(detay)/` grubunda bir Stack'e taşındı; Ana Sayfa'dan `router.push` ile üstte, geri oklu sayfa olarak açılıyorlar. |
 | Aktivite başlatılamıyordu | "Aktivite Başlat"a basınca kronometre ve GPS başlamıyordu. Android'de izin penceresi açılınca uygulama kısa süre `background` durumuna geçiyor; arka plana geçince aktiviteyi duraklatan kod başlamakta olan aktiviteyi iptal ediyordu. Ayrıca Expo Go'da cevap vermeyen bir Pedometer izni başlatmayı bekletebilirdi. | `hooks/useWorkout.js`: arka plan kontrolü yalnızca çalışan aktiviteyi duraklatacak şekilde değiştirildi; izin isteklerine zaman aşımı (`zamanAsimi`) eklendi. Sonrasında kronometre, GPS ve rota çizimi cihazda çalıştı. |
+| Test bildirimi "Bildirim oluşturulamadı" hatası veriyordu | Hata mesajı ekrana yazdırılınca sebep görüldü: Android bildirim kanalı oluşturulurken (`setNotificationChannelAsync`) Expo Go içinde `NullPointerException` oluşuyordu ve bu hata bildirimin kendisini de engelliyordu. | `services/notificationService.js`: kanal oluşturma hatası yakalanıp loglanıyor; kanal oluşturulamazsa bildirimler Android'in varsayılan kanalıyla gönderiliyor. Sonrasında test bildirimi cihazda başarıyla alındı. Ayrıca `profil.js` içindeki hata uyarısı artık hatanın asıl metnini gösteriyor. |
 
 ## Gerçek cihaz testinde sensörler
 
@@ -55,6 +56,7 @@ Uygulama kendi Android cihazımda Expo Go ile test edildi.
 - **Accelerometer:** Çalışıyor. Telefon masadayken Z ekseni yaklaşık 0,9 g, vektör büyüklüğü yaklaşık 1 g (yerçekimi) ölçüldü; gerçek zamanlı grafik akıyor.
 - **Gyroscope:** Çalışıyor; telefon döndürüldüğünde değerler ve grafik değişti.
 - **Pedometer (adım sayacı):** Cihazımda adım sayılamadı. Expo Go'nun Android'de Pedometer erişimini kısıtladığı bilinmektedir (föyün "Kalan teknik sınırlamalar" bölümünde de belirtilmiştir). Bu nedenle föyde öngörülen **manuel aktivite girişi** kullanıldı; test aktiviteleri manuel olarak girildi.
+- **Yerel bildirimler:** Düzeltmeden sonra çalışıyor; Profil ekranındaki "Test Bildirimi Gönder" ile 5 saniye sonra "FitTrack – Bildirim sistemi başarıyla çalışıyor." bildirimi alındı.
 - **GPS ve kronometre:** Düzeltmeden sonra çalışıyor; aktivite başlatıldı, kronometre saydı, harita üzerinde rota çizildi, mesafe ve ortalama hız hesaplandı.
 - İlk testlerde sensör ekranından veri alınamamış gibi görünmesinin sebebi sensörler değil, aşağıda açıklanan navigasyon hatasıydı: ekran hiç açılamıyordu. Hata düzeltildikten sonra sensör verileri okundu.
 

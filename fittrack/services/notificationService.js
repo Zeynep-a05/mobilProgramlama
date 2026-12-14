@@ -12,8 +12,16 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export async function bildirimIzniAl() {
-  if (Platform.OS === 'android') {
+// Android bildirim kanalı oluşturulabildi mi?
+let kanalHazir = false;
+
+// Kanal oluşturma bazı cihazlarda Expo Go içinde hata verebiliyor.
+// Bu durumda bildirimler Android'in varsayılan kanalıyla gösterilir,
+// böylece kanal hatası bildirimin kendisini engellemez.
+async function kanalOlustur() {
+  if (Platform.OS !== 'android' || kanalHazir) return;
+
+  try {
     await Notifications.setNotificationChannelAsync(
       CHANNEL,
       {
@@ -21,7 +29,23 @@ export async function bildirimIzniAl() {
         importance: Notifications.AndroidImportance.HIGH,
       }
     );
+
+    kanalHazir = true;
+  } catch (error) {
+    console.log(
+      'Bildirim kanalı oluşturulamadı, varsayılan kanal kullanılacak:',
+      error.message
+    );
   }
+}
+
+// Kanal hazırsa tetikleyiciye kanal kimliğini ekler.
+function kanalBilgisi() {
+  return kanalHazir ? { channelId: CHANNEL } : {};
+}
+
+export async function bildirimIzniAl() {
+  await kanalOlustur();
 
   let permission =
     await Notifications.getPermissionsAsync();
@@ -74,7 +98,7 @@ export async function hatirlaticiAyarla(uid, hour, minute) {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,
       hour,
       minute,
-      channelId: CHANNEL,
+      ...kanalBilgisi(),
     },
   });
 
@@ -88,9 +112,11 @@ export async function anlikBildirim(title, body) {
 
   if (!permission.granted) return false;
 
+  await kanalOlustur();
+
   await Notifications.scheduleNotificationAsync({
     content: { title, body },
-    trigger: Platform.OS === 'android'
+    trigger: Platform.OS === 'android' && kanalHazir
       ? { channelId: CHANNEL }
       : null,
   });
@@ -114,7 +140,7 @@ export async function testBildirimi() {
         Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
       seconds: 5,
       repeats: false,
-      channelId: CHANNEL,
+      ...kanalBilgisi(),
     },
   });
 
