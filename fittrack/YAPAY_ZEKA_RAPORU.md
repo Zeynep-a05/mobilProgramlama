@@ -48,10 +48,19 @@ Yapay zekâya proje klasörü ve föy verilerek kod föyle karşılaştırıldı
 | `ERESOLVE` bağımlılık çakışması | `react-dom@19.3.1`, `react@19.3.1` istiyordu; projede `19.3.0` vardı. | `react-dom` yalnızca web için kullanıldığından `npm install --legacy-peer-deps` ile kuruldu. |
 | Font paketleri eksik | Föydeki komutta paket adı PDF'ten kopyalanırken bozulmuştu (`expo-googlefonts`). | `npx expo install @expo-google-fonts/marck-script @expo-google-fonts/andika` |
 
+## Gerçek cihaz testinde sensörler
+
+Uygulama kendi Android cihazımda Expo Go ile test edildi.
+
+- **Pedometer (adım sayacı):** Cihazdan adım verisi alınamadı. Expo Go'nun Android'de Pedometer erişimini kısıtladığı bilinmektedir (föyün "Kalan teknik sınırlamalar" bölümünde de belirtilmiştir). Bu nedenle aktivitelerde föyde öngörülen **manuel adım girişi** kullanıldı.
+- **Accelerometer ve Gyroscope:** Sensörler ekranından cihazımda veri alınamadı.
+- Sensörler ekranının kodu (`app/(main)/sensorler.js`) föydeki adımlara uygun olarak eksiksiz uygulanmıştır: sensörün desteklenip desteklenmediği kontrol edilir, izin istenir, 200 ms aralıkla veri alınır ve son 40 ölçüm grafikte gösterilir. Ekrandan çıkıldığında veya uygulama arka plana geçtiğinde dinleme durdurulur.
+- Durum ders hocasına önceden bildirilmiştir.
+
 ## Yapay zekâ çıktısı nasıl doğrulandı?
 
 - Değiştirilen her dosya bir JavaScript/JSX ayrıştırıcısından (Babel) geçirilerek sözdizimi hatası olmadığı kontrol edildi.
 - Kapsam analiziyle tanımsız değişken veya bileşen dışında çağrılan Hook kalmadığı doğrulandı.
 - Koyu palet renklerinin kontrast oranları hesaplanarak kontrol edildi.
 - `npx expo-doctor` ile proje yapılandırması doğrulandı (20/20).
-- [Doldurulacak – telefonda yapılan testler]
+- Telefonda giriş, manuel adımlı aktivite kaydı, rozet kazanma (İlk Adım), profil ayarları ve karanlık mod test edildi. Sensör sonuçları için yukarıdaki bölüme bakınız.
